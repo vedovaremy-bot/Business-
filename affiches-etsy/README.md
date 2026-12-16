@@ -1,30 +1,42 @@
-# Affiches « France Vintage » pour Etsy
+# Vintage Voyage : affiches de voyage par pays pour Etsy
 
+Une boutique, une collection par pays (environ 30 affiches chacune), toutes dans le même style que l'affiche du Verdon.
+
+| Collection | Lieux | Dossier |
+|---|---|---|
+| 🇫🇷 France Vintage | 30 + 20 en réserve | `pays/france/` |
+| 🇬🇧 England Vintage | 30 | `pays/angleterre/` |
+| 🇮🇹 Italia Vintage | 30 | `pays/italie/` |
+
+Dans chaque dossier de `pays/` :
+- `prompts-images.md` : les prompts à coller dans ChatGPT, lieu par lieu ;
+- `annonces-etsy.csv` : pour chaque lieu, le titre, les 13 mots-clés et la description **en français et en anglais**, plus une colonne `a_verifier` pour les droits.
+
+## Fichiers
 | Fichier | Rôle |
 |---|---|
-| `01-gorges-du-verdon.png` | La première affiche (la tienne) |
-| `prompts-images.md` | Les prompts des 50 lieux, dans le même style que le Verdon |
-| `annonces-etsy.csv` | Pour chaque lieu : titre Etsy, 13 mots-clés, description (avec la mention IA) et alertes de droits |
-| `preparer_affiche.py` | Crée les 5 fichiers d'impression et une image de présentation encadrée |
-| `generer_annonces.py` | Régénère le CSV et les prompts (pour ajouter des lieux) |
-| `boutique/` | Bannière, logo et tous les textes pour ouvrir la boutique Etsy (`boutique-etsy.md`) |
+| `01-gorges-du-verdon.png` | L'affiche modèle : joins-la à ChatGPT à chaque création |
+| `collections/*.py` | La liste des lieux de chaque pays. **Pour ajouter un pays**, copie `italie.py` et remplis-le |
+| `generer_collections.py` | Regénère les prompts et les annonces : `python3 generer_collections.py` |
+| `preparer_affiche.py` | Crée les 5 fichiers d'impression et l'image de présentation encadrée |
+| `creer_visuels_boutique.py` | Crée la bannière et le logo de la boutique |
+| `boutique/` | Bannière, logo et tous les textes pour ouvrir la boutique (`boutique-etsy.md`) |
 
 ## Le circuit pour une affiche (environ 10 min)
-1. **Créer l'image** : colle le prompt du lieu dans ton outil d'image, au format portrait 2:3. **Vérifie l'orthographe du titre.**
-2. **Agrandir l'image** avec Upscayl (gratuit, upscayl.org), en x4.
-3. **Préparer les fichiers** : `python3 preparer_affiche.py image.png`. Tu obtiens 5 fichiers JPG et une image de présentation dans `pret-a-vendre/`.
-4. **Créer l'annonce Etsy** :
-   - Catégorie : Art et objets de collection → Estampes → Impressions numériques.
-   - Type : « Fichier numérique ». Envoie les 5 JPG.
-   - Photos de l'annonce : l'image de présentation encadrée en premier, puis l'affiche seule.
-   - Titre, mots-clés et description : copie-les depuis `annonces-etsy.csv`.
-   - Section « Comment a-t-il été fabriqué ? » : indique honnêtement l'usage d'un outil d'IA.
-   - **Prix conseillé : 5,90 €**, et un lot de 3 affiches au choix à 14,90 €.
+1. **ChatGPT** : joins l'affiche du Verdon, écris « Crée une nouvelle affiche exactement dans le même style que celle-ci », puis colle le prompt du lieu. **Vérifie l'orthographe du titre.**
+2. **Upscayl** (gratuit, upscayl.org) : agrandis l'image en x4.
+3. **Préparation** : `python3 preparer_affiche.py image.png` crée 5 JPG et l'image de présentation dans `pret-a-vendre/`.
+4. **Etsy** : type « Fichier numérique », envoie les 5 JPG, mets l'image de présentation en première photo, copie le titre, les mots-clés et la description depuis le CSV, puis ajoute la traduction anglaise. Indique l'usage de l'IA dans « Comment a-t-il été fabriqué ? ».
+   **Prix conseillé : 5,90 €**, et un lot de 3 affiches au choix à 14,90 €.
 
-## Règles à respecter
-- Ne publie **pas** une affiche dont la colonne `a_verifier` est remplie avant d'avoir fait la vérification indiquée.
-- **Pas de Tour Eiffel illuminée la nuit, pas de Pyramide du Louvre, pas de Versailles ni de Chambord** (droits d'auteur et domaines nationaux).
-- Ne reprends jamais l'œuvre d'un autre artiste et ne mets pas « dans le style de [artiste] » dans les prompts.
+## Ordre conseillé
+1. **France** : les 30 premières affiches, à raison de 10 par semaine.
+2. **Italie** : la plus demandée sur Etsy après la France (Amalfi, Cinque Terre, Dolomites).
+3. **Angleterre**.
+4. Ensuite, selon ce qui se vend : Espagne, Grèce, Portugal, Suisse, Japon… Dis-moi le pays et je prépare sa liste.
 
-## Objectif
-Mets 10 affiches en ligne la première semaine, puis 40 à 50 en un mois. Ensuite, ajoute l'impression à la demande (Gelato ou Printful, connectés à Etsy) pour vendre des affiches papier entre 25 et 45 €.
+## Droits : ce qui change selon le pays
+- **France** : pas de Tour Eiffel illuminée la nuit, pas de Pyramide du Louvre, pas de Versailles ni de Chambord (droits d'auteur et domaines nationaux).
+- **Italie** : la loi interdit de vendre l'image d'un bien culturel public (Colisée, Pompéi, statues, musées…) sans autorisation et redevance. La collection mise donc sur les paysages, la mer, les lacs et les villages.
+- **Angleterre** : la loi est plus souple pour les bâtiments visibles depuis la rue. Stonehenge et St Michael's Mount sont signalés à vérifier.
+- **Partout** : ne publie pas une affiche dont la colonne `a_verifier` est remplie avant d'avoir fait la vérification, et n'écris jamais « dans le style de [artiste] » dans un prompt.

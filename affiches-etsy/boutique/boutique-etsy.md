@@ -2,9 +2,11 @@
 
 ## 1. Nom de la boutique
 Etsy demande 4 à 20 caractères, sans espace ni accent. Essaie dans cet ordre (le premier libre est le bon) :
-1. `FranceVintageStudio`
-2. `FranceVintageAffiche`
-3. `AffichesHexagone`
+1. `VintageVoyageStudio`
+2. `AtelierVoyageVintage`
+3. `RetroTravelAtelier`
+
+Le nom ne contient pas « France » parce que la boutique couvrira plusieurs pays. Chaque pays devient une **collection** (France Vintage, Italia Vintage, England Vintage…), rangée dans une **section** de la boutique.
 
 Si tu changes de nom, dis-le-moi : je referai la bannière et le logo.
 
@@ -15,28 +17,25 @@ Si tu changes de nom, dis-le-moi : je referai la bannière et le logo.
 | Icône / logo de la boutique | `logo-etsy-500x500.jpg` |
 
 ## 3. Titre de la boutique (sous le nom, 55 caractères max)
-> Affiches de voyage vintage des plus beaux lieux de France
+> Affiches de voyage vintage · France, Italie, Angleterre
 
 ## 4. Annonce de la boutique
-> Bienvenue ! 🇫🇷 Découvrez la collection France Vintage : les plus beaux paysages et villages de France en affiches de style rétro. Fichiers haute résolution à télécharger immédiatement, à imprimer du A4 au 50×70 cm. Nouveaux lieux ajoutés chaque semaine.
+> Bienvenue ! Découvrez nos collections France Vintage 🇫🇷, Italia Vintage 🇮🇹 et England Vintage 🇬🇧 : les plus beaux paysages et villages d'Europe en affiches de style rétro. Fichiers haute résolution à télécharger immédiatement, à imprimer du A4 au 50×70 cm. Nouveaux lieux et nouveaux pays ajoutés chaque semaine.
 
 ## 5. À propos (« Notre histoire »)
-**Titre :** Toute la France, en affiches rétro
+**Titre :** Les plus beaux voyages, en affiches rétro
 
-> France Vintage est née d'une envie simple : retrouver sur nos murs les lieux qui nous font rêver. Les gorges du Verdon, les falaises d'Étretat, les villages du Luberon…
+> Vintage Voyage est née d'une envie simple : retrouver sur nos murs les lieux qui nous font rêver. Les gorges du Verdon, la côte amalfitaine, les villages des Cotswolds…
 >
 > Chaque affiche est conçue avec l'aide d'un outil d'intelligence artificielle, puis sélectionnée, retouchée et préparée à la main pour l'impression, dans un style unique inspiré des affiches de voyage d'autrefois.
 >
 > Un lieu vous tient à cœur et ne figure pas encore dans la collection ? Écrivez-moi, je l'ajouterai peut-être à la prochaine série !
 
 ## 6. Sections de la boutique
-- Provence et Côte d'Azur
-- Bretagne et Normandie
-- Montagnes (Alpes, Pyrénées)
-- Sud-Ouest et Pays basque
-- Corse
-- Villages de France
-- Monuments et patrimoine
+Une section par pays. Quand une collection dépasse 30 affiches, découpe-la par région.
+- France Vintage
+- Italia Vintage
+- England Vintage
 - Lots d'affiches
 
 ## 7. Règles de la boutique et FAQ
@@ -63,10 +62,10 @@ Si tu changes de nom, dis-le-moi : je referai la bannière et le logo.
 
 ## 8. Annonce « Lot de 3 affiches au choix » (14,90 €)
 **Titre :**
-> Lot 3 Affiches Voyage Vintage France au Choix – Posters Rétro Paysages – Décoration Murale – Cadeau – Téléchargement Numérique
+> Lot 3 Affiches Voyage Vintage au Choix – Posters Rétro Paysages – Décoration Murale – Cadeau – Téléchargement Numérique
 
 **Description :**
-> Composez votre propre galerie ! Choisissez 3 affiches de la collection France Vintage et économisez 2,80 € par rapport à l'achat à l'unité.
+> Composez votre propre galerie ! Choisissez 3 affiches parmi toutes nos collections et économisez 2,80 € par rapport à l'achat à l'unité.
 >
 > ★ COMMENT ÇA MARCHE
 > 1. Ajoutez ce lot au panier.
@@ -82,7 +81,7 @@ Si tu changes de nom, dis-le-moi : je referai la bannière et le logo.
 > Ce lot ne se livre pas automatiquement : tu envoies les fichiers à la main après chaque commande. C'est peu de travail, et ça augmente le montant moyen des paniers.
 
 ## 9. Réglages à faire
-- Langue de la boutique : français. Ajoute l'anglais plus tard pour vendre à l'étranger.
+- Langue de la boutique : français. **Ajoute l'anglais dès le départ** (bouton « Ajouter une traduction » dans chaque annonce) : les colonnes `titre_en`, `tags_en` et `description_en` des CSV sont prêtes. Pour l'Italie et l'Angleterre, la majorité des acheteurs écriront en anglais.
 - Pays et devise : France, euro.
 - Active **Etsy Ads à 1 €/jour** seulement quand tu as au moins 10 affiches en ligne.
 - Renouvellement automatique des annonces : activé (0,20 $ par renouvellement, tous les 4 mois ou après chaque vente).

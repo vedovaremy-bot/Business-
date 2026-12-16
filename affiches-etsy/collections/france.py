@@ -1,8 +1,12 @@
-"""Génère la liste des lieux, les prompts d'image et les annonces Etsy (CSV + Markdown)."""
-import csv, os
-HERE = os.path.dirname(os.path.abspath(__file__))
+"""Collection France Vintage."""
+PAYS = "France"
+PAYS_EN = "France"
+COLLECTION = "France Vintage"
+LANGUE_AFFICHE = "français"
+# Les 30 lieux de la première série (dans l'ordre de création conseillé). Les autres sont en réserve.
+SERIE_1 = ['gorges-du-verdon', 'calanques', 'etretat', 'chamonix', 'lac-annecy', 'dune-du-pilat', 'valensole', 'gavarnie', 'gorges-du-tarn', 'pont-d-arc', 'bavella', 'bonifacio', 'belle-ile', 'ploumanach', 'pointe-du-raz', 'mont-ventoux', 'ile-de-re', 'biarritz', 'saint-emilion', 'riquewihr', 'colmar', 'cassis', 'gordes', 'eze', 'saint-tropez', 'collioure', 'rocamadour', 'honfleur', 'saint-malo', 'pont-du-gard']
 
-# (id, titre haut, titre principal, sous-titre, région, scène (anglais, pour l'IA), premier plan, catégorie, à vérifier)
+# (id, ligne haute, titre, sous-titre, région, scène (anglais, pour l'IA), premier plan, catégorie, à vérifier)
 LIEUX = [
  ("gorges-du-verdon","LES GORGES DU","VERDON","PROVENCE","Provence","turquoise river winding between tall white limestone cliffs","twisted pine branch and purple lavender","nature",""),
  ("calanques","LES CALANQUES DE","MARSEILLE","PROVENCE","Provence","narrow turquoise inlet between white limestone cliffs, small sailboat","Aleppo pine branch","nature",""),
@@ -55,96 +59,3 @@ LIEUX = [
  ("chenonceau","LE CHÂTEAU DE","CHENONCEAU","VAL DE LOIRE","Centre-Val de Loire","Renaissance château built on arches across the river, formal gardens","climbing roses","monument","Château privé : vérifier ses conditions d'usage commercial de l'image avant de vendre"),
  ("baie-mont-saint-michel","LA BAIE DU","MONT-SAINT-MICHEL","À MARÉE BASSE","Normandie","vast tidal bay at low tide, walkers crossing the sand, island silhouette far away","salt meadow grasses","nature","Vérifier le règlement d'usage commercial des images auprès du Centre des monuments nationaux"),
 ]
-
-STYLE = ("Vintage travel poster, portrait 2:3, painterly illustrated style with vivid saturated colours, "
-         "warm golden sunlight, deep blue sky, thin cream paper border. "
-         "Elegant cream serif title text at the top: small line '{haut}', large line '{titre}', "
-         "then '{sous}' between two thin horizontal lines, small olive branch emblem above the title. "
-         "Scene: {scene}. Foreground framing: {premier_plan}. High detail, no other text, no watermark, no signature.")
-
-
-def _cap(w): return w[:1].upper() + w[1:].lower()
-def fr_title(s):
-    """Majuscules à la française : « Les Gorges du Verdon », « Ploumanac'h », « L'Île de Ré »."""
-    small = {"du", "de", "des", "la", "le", "les", "et", "à", "en", "sur"}
-    out = []
-    for i, word in enumerate(s.split()):
-        low = word.lower()
-        if i > 0 and low in small:
-            out.append(low); continue
-        pre = ""
-        if low[:2] in ("d'", "l'") and len(low) > 2:
-            pre = low[:2] if i > 0 else low[0].upper() + "'"
-            word = word[2:]
-        parts = word.split("-")
-        out.append(pre + "-".join(x.lower() if j > 0 and x.lower() in small else _cap(x) for j, x in enumerate(parts)))
-    return " ".join(out)
-
-def nom_lieu(haut, titre):
-    return fr_title(f"{haut} {titre}".replace("' ", "'").strip())
-
-BASE_TAGS = ["affiche voyage","poster vintage","decoration murale","affiche france","cadeau voyage","art mural","travel poster","affiche retro"]
-
-def tags_for(l):
-    _, haut, titre, sous, region, *_ = l
-    nom = fr_title(titre)
-    cand = [f"affiche {nom}".lower(), nom.lower(), f"poster {region}".lower(), f"affiche {region}".lower(), region.lower()] + BASE_TAGS
-    out = []
-    for t in cand:
-        t = t.replace("'", " ").strip()
-        if len(t) <= 20 and t not in out: out.append(t)
-    return out[:13]
-
-def titre_etsy(l):
-    _, haut, titre, sous, region, *_ = l
-    lieu = nom_lieu(haut, titre)
-    t = f"Affiche {lieu} {fr_title(sous)} – Poster Voyage Vintage France – Décoration Murale – Cadeau – Téléchargement Numérique"
-    return t[:140]
-
-DESC = """Affiche de voyage au style vintage : {lieu} ({region}).
-
-★ CE QUE VOUS RECEVEZ
-Un fichier numérique haute résolution (JPG), téléchargeable immédiatement après l'achat, en 5 formats :
-• 2:3 (20×30, 40×60, 60×90 cm)
-• 3:4 (30×40, 45×60 cm)
-• 4:5 (40×50 cm)
-• Format ISO (A4, A3, A2, A1)
-• 5:7 (50×70 cm)
-
-Aucun objet physique n'est envoyé. Le cadre n'est pas inclus.
-
-★ COMMENT IMPRIMER
-Chez vous, dans une boutique de reprographie ou chez un imprimeur en ligne. Pour un rendu optimal, choisissez un papier mat épais.
-
-★ À SAVOIR
-• Les couleurs peuvent légèrement varier selon l'écran et l'imprimante.
-• Usage personnel uniquement : revente et utilisation commerciale interdites.
-• Cette illustration a été créée avec l'aide d'un outil d'intelligence artificielle, puis sélectionnée, retouchée et préparée pour l'impression par nos soins.
-
-Retrouvez toute la collection « France Vintage » dans la boutique."""
-
-def main():
-    rows = []
-    for l in LIEUX:
-        i, haut, titre, sous, region, scene, pp, cat, note = l
-        lieu = nom_lieu(haut, titre)
-        rows.append({"num": len(rows)+1, "id": i, "lieu": lieu, "region": region, "categorie": cat,
-            "prompt": STYLE.format(haut=haut or titre, titre=titre, sous=sous, scene=scene, premier_plan=pp).replace("small line '"+titre+"', large line", "large line") if not haut else STYLE.format(haut=haut, titre=titre, sous=sous, scene=scene, premier_plan=pp),
-            "titre_etsy": titre_etsy(l), "tags": ", ".join(tags_for(l)), "description": DESC.format(lieu=lieu, region=region),
-            "a_verifier": note})
-    with open(os.path.join(HERE, "annonces-etsy.csv"), "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=rows[0].keys()); w.writeheader(); w.writerows(rows)
-    with open(os.path.join(HERE, "prompts-images.md"), "w", encoding="utf-8") as f:
-        f.write("# Prompts pour générer les affiches\n\nColle chaque prompt dans ton outil d'image, au format **portrait 2:3**. "
-                "Vérifie que le texte est **parfaitement écrit** avant de garder une image : l'IA fait souvent des fautes.\n\n")
-        for r in rows:
-            f.write(f"## {r['num']:02d}. {r['lieu']} ({r['region']})\n")
-            if r["a_verifier"]: f.write(f"> ⚠️ {r['a_verifier']}\n\n")
-            f.write(f"```\n{r['prompt']}\n```\n\n")
-    for r in rows:
-        assert len(r["titre_etsy"]) <= 140
-        for t in r["tags"].split(", "): assert len(t) <= 20, t
-    print(len(rows), "lieux générés")
-
-if __name__ == "__main__":
-    main()
