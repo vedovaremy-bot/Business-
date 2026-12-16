@@ -7,6 +7,7 @@
 | `annonces-etsy.csv` | Pour chaque lieu : titre Etsy, 13 mots-clés, description (avec la mention IA) et alertes de droits |
 | `preparer_affiche.py` | Crée les 5 fichiers d'impression et une image de présentation encadrée |
 | `generer_annonces.py` | Régénère le CSV et les prompts (pour ajouter des lieux) |
+| `boutique/` | Bannière, logo et tous les textes pour ouvrir la boutique Etsy (`boutique-etsy.md`) |
 
 ## Le circuit pour une affiche (environ 10 min)
 1. **Créer l'image** : colle le prompt du lieu dans ton outil d'image, au format portrait 2:3. **Vérifie l'orthographe du titre.**
