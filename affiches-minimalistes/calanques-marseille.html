@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Les Calanques de Marseille — affiche minimaliste</title>
+<style>
+  @font-face{font-family:"Playfair";src:url("polices/PlayfairDisplay-900.woff2") format("woff2");font-weight:900}
+  @font-face{font-family:"Josefin";src:url("polices/JosefinSans-600.woff2") format("woff2");font-weight:600}
+  html,body{margin:0;padding:0;background:#f4ead5}
+  svg{display:block;width:1000px;height:1500px}
+</style>
+</head>
+<body>
+<svg viewBox="0 0 1000 1500" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7d48f"/>
+      <stop offset=".55" stop-color="#f8c98a"/>
+      <stop offset="1" stop-color="#f6b37f"/>
+    </linearGradient>
+    <linearGradient id="mer" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3fb7b4"/>
+      <stop offset=".45" stop-color="#1f97a6"/>
+      <stop offset="1" stop-color="#0f6a86"/>
+    </linearGradient>
+    <clipPath id="cadre"><rect x="46" y="46" width="908" height="1408"/></clipPath>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/>
+      <feColorMatrix values="0 0 0 0 .35  0 0 0 0 .28  0 0 0 0 .2  0 0 0 .09 0"/>
+    </filter>
+  </defs>
+
+  <!-- papier -->
+  <rect width="1000" height="1500" fill="#f4ead5"/>
+
+  <g clip-path="url(#cadre)">
+    <!-- ciel et soleil -->
+    <rect x="46" y="46" width="908" height="900" fill="url(#ciel)"/>
+    <circle cx="560" cy="700" r="190" fill="#f39a55"/>
+    <circle cx="560" cy="700" r="150" fill="#f28a48"/>
+
+    <!-- îles au loin -->
+    <path d="M500 742 C 540 712, 600 705, 660 724 L 700 742 Z" fill="#c79f9a"/>
+    <path d="M330 742 C 360 728, 400 726, 430 742 Z" fill="#d2aaa2"/>
+
+    <!-- caps lointains -->
+    <path d="M380 745 L 420 700 L 470 690 L 500 712 L 520 745 Z" fill="#b98f8c"/>
+    <path d="M610 745 L 640 705 L 690 690 L 720 720 L 735 745 Z" fill="#c29a92"/>
+    <!-- mer -->
+    <rect x="46" y="740" width="908" height="720" fill="url(#mer)"/>
+    <g stroke="#bfeee8" stroke-width="3" stroke-linecap="round" opacity=".55">
+      <path d="M440 800 h70 M560 830 h50 M470 880 h90 M590 925 h60 M430 985 h70 M540 1040 h110 M450 1110 h80 M600 1170 h70 M480 1240 h120"/>
+    </g>
+    <!-- reflet du soleil -->
+    <g stroke="#f7c27a" stroke-width="6" stroke-linecap="round" opacity=".8">
+      <path d="M520 760 h80 M535 782 h50 M545 802 h30"/>
+    </g>
+
+    <!-- falaise de droite (calcaire blanc) -->
+    <path d="M960 560 L 905 548 L 860 575 L 820 570 L 772 612 L 736 640 L 700 700 L 676 748 L 660 812 L 640 900 L 652 1010 L 690 1120 L 760 1240 L 960 1300 Z" fill="#efe3cc"/>
+    <path d="M772 612 L 736 640 L 700 700 L 676 748 L 660 812 L 640 900 L 652 1010 L 690 1120 L 760 1240 L 800 1240 L 742 1120 L 712 1000 L 706 880 L 722 790 L 748 720 Z" fill="#d8c19d"/>
+    <path d="M860 575 L 820 570 L 790 640 L 800 760 L 780 860 L 800 1000 L 860 1140 L 960 1200 L 960 600 Z" fill="#f7eedc" opacity=".9"/>
+    <path d="M800 760 L 780 860 L 800 1000 L 820 1000 L 812 870 L 826 770 Z" fill="#cdb38c"/>
+    <!-- pins sur la falaise de droite -->
+    <g fill="#3e6b45">
+      <ellipse cx="880" cy="552" rx="46" ry="16"/><ellipse cx="925" cy="545" rx="34" ry="13"/>
+      <ellipse cx="800" cy="585" rx="30" ry="11"/>
+    </g>
+
+    <!-- falaise de gauche (plus haute) -->
+    <path d="M40 470 L 120 455 L 190 470 L 250 500 L 300 540 L 340 600 L 362 660 L 372 740 L 384 840 L 372 960 L 340 1080 L 290 1200 L 230 1300 L 40 1340 Z" fill="#f2e6cf"/>
+    <path d="M300 540 L 340 600 L 362 660 L 372 740 L 384 840 L 372 960 L 340 1080 L 290 1200 L 230 1300 L 190 1300 L 260 1190 L 312 1070 L 330 950 L 330 840 L 316 730 L 300 640 Z" fill="#d6bd97"/>
+    <path d="M120 455 L 190 470 L 210 560 L 190 700 L 210 860 L 180 1040 L 120 1200 L 40 1260 L 40 470 Z" fill="#faf2e2" opacity=".85"/>
+    <path d="M190 700 L 210 860 L 180 1040 L 200 1040 L 232 860 L 214 700 Z" fill="#cfb48d"/>
+
+    <!-- strates du calcaire -->
+    <g stroke="#e0cba8" stroke-width="4" stroke-linecap="round" opacity=".8" fill="none">
+      <path d="M60 600 L 160 590"/><path d="M70 720 L 170 712"/><path d="M60 880 L 150 874"/><path d="M80 1040 L 140 1034"/>
+      <path d="M880 700 L 950 694"/><path d="M850 860 L 950 852"/><path d="M880 1020 L 950 1016"/>
+    </g>
+    <!-- garrigue accrochée aux falaises -->
+    <g fill="#5d8350">
+      <ellipse cx="300" cy="560" rx="22" ry="9"/><ellipse cx="340" cy="640" rx="16" ry="7"/><ellipse cx="360" cy="900" rx="18" ry="7"/>
+      <ellipse cx="320" cy="1100" rx="22" ry="8"/><ellipse cx="740" cy="660" rx="18" ry="7"/><ellipse cx="700" cy="850" rx="16" ry="7"/>
+      <ellipse cx="720" cy="1060" rx="22" ry="8"/><ellipse cx="900" cy="760" rx="20" ry="8"/>
+    </g>
+    <!-- voilier -->
+    <g transform="translate(500 1020)">
+      <path d="M-34 0 L 34 0 L 24 14 L -24 14 Z" fill="#1d3557"/>
+      <path d="M0 -4 L 0 -92 L 30 -6 Z" fill="#fffaf0"/>
+      <path d="M-4 -6 L -4 -70 L -28 -6 Z" fill="#f6e7c8"/>
+      <path d="M-40 20 h80" stroke="#bfeee8" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+    </g>
+
+    <!-- mouettes -->
+    <g fill="none" stroke="#5a4a42" stroke-width="3.5" stroke-linecap="round">
+      <path d="M640 520 q 12 -12 24 0 q 12 -12 24 0"/>
+      <path d="M720 470 q 9 -9 18 0 q 9 -9 18 0"/>
+    </g>
+
+    <!-- pin d'Alep au premier plan -->
+    <path d="M60 1460 C 90 1250, 120 1080, 210 930 C 260 845, 330 790, 420 760" stroke="#4a3426" stroke-width="22" fill="none" stroke-linecap="round"/>
+    <path d="M210 930 C 180 880, 150 850, 110 830" stroke="#4a3426" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <path d="M330 795 C 340 770, 360 745, 390 730" stroke="#4a3426" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <g fill="#2f5a3a">
+      <ellipse cx="440" cy="748" rx="110" ry="30"/>
+      <ellipse cx="370" cy="722" rx="80" ry="24"/>
+      <ellipse cx="520" cy="735" rx="66" ry="20"/>
+      <ellipse cx="120" cy="815" rx="78" ry="24"/>
+      <ellipse cx="200" cy="790" rx="60" ry="20"/>
+    </g>
+    <g fill="#3f7349">
+      <ellipse cx="430" cy="738" rx="80" ry="16"/>
+      <ellipse cx="370" cy="714" rx="50" ry="12"/>
+      <ellipse cx="125" cy="806" rx="50" ry="12"/>
+    </g>
+
+    <!-- rochers et garrigue au premier plan -->
+    <path d="M40 1360 L 160 1320 L 290 1350 L 400 1400 L 470 1460 L 40 1460 Z" fill="#b8936b"/>
+    <path d="M40 1400 L 180 1372 L 330 1410 L 380 1460 L 40 1460 Z" fill="#9b7653"/>
+    <path d="M960 1330 L 860 1352 L 780 1400 L 740 1460 L 960 1460 Z" fill="#a8835e"/>
+    <g fill="#6f8f4e">
+      <ellipse cx="250" cy="1345" rx="40" ry="16"/><ellipse cx="300" cy="1360" rx="28" ry="12"/>
+      <ellipse cx="860" cy="1345" rx="34" ry="13"/>
+    </g>
+    <g fill="#9b6fb3">
+      <circle cx="238" cy="1332" r="5"/><circle cx="256" cy="1328" r="5"/><circle cx="272" cy="1336" r="5"/><circle cx="292" cy="1350" r="4"/>
+    </g>
+
+    <!-- grain d'impression -->
+    <rect x="46" y="46" width="908" height="1408" filter="url(#grain)"/>
+  </g>
+
+  <!-- titre -->
+  <g font-family="Josefin" font-weight="600" fill="#1d3557" text-anchor="middle">
+    <text x="500" y="158" font-size="40" letter-spacing="10">LES CALANQUES DE</text>
+  </g>
+  <text x="500" y="292" font-family="Playfair" font-weight="900" font-size="126" fill="#1d3557" text-anchor="middle" letter-spacing="3">MARSEILLE</text>
+  <g stroke="#1d3557" stroke-width="3">
+    <line x1="210" y1="355" x2="320" y2="355"/><line x1="680" y1="355" x2="790" y2="355"/>
+  </g>
+  <text x="500" y="367" font-family="Josefin" font-weight="600" font-size="34" letter-spacing="12" fill="#1d3557" text-anchor="middle">PROVENCE</text>
+
+  <!-- filet du cadre -->
+  <rect x="46" y="46" width="908" height="1408" fill="none" stroke="#1d3557" stroke-width="3"/>
+</svg>
+</body>
+</html>
